@@ -1,0 +1,12 @@
+services:
+  mawsim:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      SEED_DEMO: ${SEED_DEMO:-1}
+    volumes:
+      - mawsim-data:/data
+volumes:
+  mawsim-data:
